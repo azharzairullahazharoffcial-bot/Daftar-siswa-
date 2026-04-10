@@ -1,4 +1,3 @@
-<!DOCTY<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -252,426 +251,23 @@ button:active {
             margin-top: auto;
         }
 
-
-        /* Responsive */
-        @media (max-width: 600px) {
-            .form-grid { grid-template-columns: 1fr; }
-            .stats-container { grid-template-columns: 1fr; }
-        }
-    </style>
-</head>
-<body>
-
-
-<div class="container">
-    <div class="header-section">
-    <div class="logo-placeholder">
-        <img src="images/Logo-Alhidayah-Boarding-School-R-scaled-removebg-preview-removebg-preview.webp" alt="Logo Al-Hidayah">
-    </div>
-    <h2>Absensi Siswa Digital</h2>
-    <p id="currentDate" style="color: var(--accent); font-weight: 600; margin-top: 5px;"></p>
-    <p class="subtitle">Sistem Manajemen Kehadiran Berbasis Web Modern</p>
-</div>
-
-
-    <div class="card">
-        <div class="stats-container">
-            <div class="stat-card hadir">
-                <span class="stat-val" id="countHadir">0</span>
-                <span class="stat-label">Hadir</span>
-            </div>
-            <div class="stat-card izin">
-                <span class="stat-val" id="countIzin">0</span>
-                <span class="stat-label">Izin/Sakit</span>
-            </div>
-            <div class="stat-card alpa">
-                <span class="stat-val" id="countAlpa">0</span>
-                <span class="stat-label">Alpa/Tanpa Keterangan</span>
-            </div>
-        </div>
-
-
-        <div class="form-grid">
-            <input type="text" id="namaSiswa" placeholder="Nama Lengkap Siswa...">
-            <select id="statusAbsensi">
-                <option value="Hadir">Hadir</option>
-                <option value="Izin">Izin/Sakit</option>
-                <option value="Alpa">Alpa/Tanpa Keterangan</option>
-            </select>
-            <button onclick="tambahAbsen()">Submit</button>
-        </div>
-
-
-        <div class="table-container">
-            <table id="tabelAbsensi">
-                <thead>
-                    <tr>
-                        <th>Waktu</th>
-                        <th>Nama Siswa</th>
-                        <th>Status</th>
-                        <th>Aksi</th>
-                    </tr>
-                </thead>
-                <tbody id="listAbsensi"></tbody>
-            </table>
-        </div>
-    </div>
-</div>
-
-
-<footer>
-    <p>&copy;2026 Rekayasa Perangkat Lunak 💙🤍. All Rights Reserved.</p>
-    <p style="margin-top: 5px; font-size: 0.7rem; opacity: 0.5;">Developed for School Systems</p>
-</footer>
-
-
-<script>
-   let dataAbsensi = [];
-
-
-// Fungsi untuk menampilkan tanggal hari ini di header saat web dibuka
-function tampilkanTanggalHeader() {
-    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-    const today = new Date().toLocaleDateString('id-ID', options);
-    document.getElementById('currentDate').innerText = today;
-}
-
-
-function tambahAbsen() {
-    const namaInput = document.getElementById('namaSiswa');
-    const status = document.getElementById('statusAbsensi').value;
-   
-    // Format tanggal: DD/MM/YYYY
-    const d = new Date();
-    const tanggalLengkap = d.toLocaleDateString('id-ID', {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric'
-    });
-    const jam = d.toLocaleTimeString('id-ID', {hour: '2-digit', minute:'2-digit'});
-
-
-    if (namaInput.value.trim() === "") {
-        namaInput.style.borderColor = "#ef4444";
-        return;
-    }
-    namaInput.style.borderColor = "rgba(255, 255, 255, 0.1)";
-
-
-    // Simpan tanggal dan jam ke dalam objek
-    const siswa = {
-        id: Date.now(),
-        nama: namaInput.value,
-        status,
-        tgl: tanggalLengkap,
-        waktu: jam
-    };
-   
-    dataAbsensi.unshift(siswa);
-    namaInput.value = "";
-    renderTabel();
-}
-
-
-function hapusData(id) {
-    dataAbsensi = dataAbsensi.filter(item => item.id !== id);
-    renderTabel();
-}
-
-
-function renderTabel() {
-    const tbody = document.getElementById('listAbsensi');
-    tbody.innerHTML = "";
-   
-    let hadir = 0, izin = 0, alpa = 0;
-
-
-    dataAbsensi.forEach(siswa => {
-        const row = tbody.insertRow();
-        row.style.animation = "fadeIn 0.5s ease forwards";
-        row.innerHTML = `
-            <td>
-                <div style="font-size: 0.85rem; font-weight: 600;">${siswa.tgl}</div>
-                <div style="font-size: 0.75rem; color: var(--text-dim)">${siswa.waktu} WIB</div>
-            </td>
-            <td style="font-weight: 600">${siswa.nama}</td>
-            <td><span class="badge badge-${siswa.status.toLowerCase()}">${siswa.status}</span></td>
-            <td><button style="background:transparent; color:#ef4444; padding:5px; font-size:0.8rem" onclick="hapusData(${siswa.id})">Hapus</button></td>
-        `;
-
-
-        if(siswa.status === "Hadir") hadir++;
-        if(siswa.status === "Izin") izin++;
-        if(siswa.status === "Alpa") alpa++;
-    });
-
-
-    document.getElementById('countHadir').innerText = hadir;
-    document.getElementById('countIzin').innerText = izin;
-    document.getElementById('countAlpa').innerText = alpa;
-}
-
-
-// Jalankan fungsi tanggal header saat halaman dimuat
-tampilkanTanggalHeader();
-</script>
-
-
-</body>
-</html>
-PE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistem Absensi Siswa | RPL Digital</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --grad-start: #1e293b;
-            --grad-end: #0f172a;
-            --accent: #3b82f6;
-            --accent-hover: #60a5fa;
-            --card-bg: rgba(255, 255, 255, 0.05);
-            --text-main: #f8fafc;
-            --text-dim: #94a3b8;
-        }
-
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, var(--grad-start), var(--grad-end));
-            background-attachment: fixed;
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            overflow-x: hidden;
-        }
-
-
-        /* Animasi Masuk */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-
-        .container {
-            max-width: 900px;
-            margin: 40px auto;
-            padding: 20px;
-            width: 100%;
-            animation: fadeIn 0.8s ease-out;
-            flex: 1;
-        }
-
-
-        /* Header & Logo */
-        .header-section {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-
-       /* Update bagian logo agar gambar menyesuaikan kotak */
-.logo-placeholder {
-    width: 120px; /* Kamu bisa atur lebar kotak di sini */
-    height: auto; /* Biarkan tinggi menyesuaikan proporsi */
-    margin: 0 auto 15px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden; /* Memastikan gambar tidak keluar jalur */
-    background: transparent; /* Hilangkan background jika logo sudah punya warna sendiri */
-    border-radius: 15px; /* Sedikit border-radius untuk tampilan lebih halus */
-}
-
-
-.logo-placeholder img {
-    width: 100%; /* Gambar akan selalu selebar kotak (120px) */
-    height: auto; /* Agar gambar tidak gepeng */
-    object-fit: contain;
-    transition: transform 0.3s ease;
-}
-
-
-.logo-placeholder img:hover {
-    transform: scale(1.1);
-}
-
-
-        h2 { font-size: 2rem; letter-spacing: -1px; margin-bottom: 10px; }
-        .subtitle { color: var(--text-dim); font-size: 0.9rem; }
-
-
-        /* Card Style */
-        .card {
-            background: var(--card-bg);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-        }
-
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr auto;
-            gap: 15px;
-            margin-bottom: 30px;
-        }
-
-
-        input {
-    background: rgba(255, 255, 255, 0.07); /* Warna gelap transparan */
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 12px 15px;
-    border-radius: 10px; /* Border radius sesuai permintaan */
-    color: white; /* Warna teks saat mengetik */
-    outline: none;
-    transition: 0.3s;
-    width: 100%;
-}
-
-
-/* Menghilangkan background putih saat auto-fill (penting!) */
-input:-webkit-autofill,
-input:-webkit-autofill:hover,
-input:-webkit-autofill:focus {
-    -webkit-text-fill-color: white;
-    -webkit-box-shadow: 0 0 0px 1000px #1e293b inset; /* Warna biru tua gelap */
-    transition: background-color 5000s ease-in-out 0s;
-}
-
-
-/* Warna teks placeholder agar tidak terlalu terang */
-input::placeholder {
-    color: rgba(255, 255, 255, 0.4);
-}
-
-
-input:focus {
-    border-color: var(--accent);
-    background: rgba(255, 255, 255, 0.12);
-}
-
-
-       /* Update styling untuk select dan option-nya */
-select {
+        #statusAbsensi {
     background: rgba(255, 255, 255, 0.07);
     border: 1px solid rgba(255, 255, 255, 0.1);
     padding: 12px 15px;
     border-radius: 10px;
-    color: white; /* Warna teks saat belum diklik */
+    color: white;
     outline: none;
-    transition: 0.3s;
-    cursor: pointer;
-    appearance: none; /* Menghilangkan style default browser */
-    -webkit-appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='white'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 15px center;
-    background-size: 15px;
 }
 
-
-/* Styling untuk list pilihan di dalam dropdown */
-select option {
-    background-color: #1e293b; /* Warna biru tua gelap sesuai gradient */
-    color: white;
-    padding: 10px;
+/* Agar badge tetap muncul warnanya meskipun teksnya panjang */
+.badge {
+    display: inline-block;
+    max-width: 150px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
-
-
-select:focus {
-    border-color: var(--accent);
-    background-color: rgba(255, 255, 255, 0.12);
-}
-      button {
-    background: linear-gradient(135deg, #3b82f6, #2563eb); /* Gradasi biru agar estetik */
-    color: white;
-    border: none;
-    padding: 12px 25px;
-    border-radius: 10px; /* Border radius 10px sesuai permintaan */
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 0.9rem;
-    transition: all 0.3s ease; /* Animasi halus untuk semua perubahan */
-    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3); /* Bayangan tipis agar terlihat timbul */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-
-/* Efek saat kursor diarahkan ke tombol */
-button:hover {
-    background: linear-gradient(135deg, #60a5fa, #3b82f6);
-    transform: translateY(-2px); /* Tombol sedikit naik */
-    box-shadow: 0 6px 15px rgba(37, 99, 235, 0.4);
-}
-
-
-/* Efek saat tombol diklik */
-button:active {
-    transform: translateY(0); /* Tombol kembali ke posisi semula */
-    box-shadow: 0 2px 5px rgba(37, 99, 235, 0.5);
-}
-        /* Statistics */
-        .stats-container {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
-            margin-bottom: 30px;
-        }
-
-
-        .stat-card {
-            background: rgba(255, 255, 255, 0.03);
-            padding: 15px;
-            border-radius: 12px;
-            text-align: center;
-            border-bottom: 3px solid transparent;
-        }
-        .stat-card.hadir { border-color: #00f8f8; }
-        .stat-card.izin { border-color: #aeffff; }
-        .stat-card.alpa { border-color: #00f8f8;; }
-
-
-        .stat-val { display: block; font-size: 1.5rem; font-weight: bold; }
-        .stat-label { font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; }
-
-
-        /* Table */
-        .table-container { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        th { text-align: left; padding: 15px; color: var(--text-dim); font-size: 0.8rem; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.1); }
-        td { padding: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.9rem; }
-       
-        tr { transition: 0.3s; }
-        tr:hover { background: rgba(255, 255, 255, 0.03); }
-
-
-        .badge { padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; }
-        .badge-hadir { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
-        .badge-izin { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
-        .badge-alpa { background: rgba(239, 68, 68, 0.2); color: #f87171; }
-
-
-        /* Footer */
-        footer {
-            padding: 40px 20px;
-            text-align: center;
-            color: var(--text-dim);
-            font-size: 0.85rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            margin-top: auto;
-        }
 
 
         /* Responsive */
@@ -687,9 +283,10 @@ button:active {
 <div class="container">
     <div class="header-section">
     <div class="logo-placeholder">
-        <img src="WhatsApp Image 2025-10-23 at 13.19.52_4ab0b7f8.jpg" alt="Logo Al-Hidayah">
-    </div>
-    <h2>Absensi Siswa Digital</h2>
+
+        <img src="image/Logo-Alhidayah-Boarding-School-R-scaled-removebg-preview (1).webp"alt="Logo Al-Hidayah">
+    </div>  
+    <h2>Absensi Siswa SMKIT ALHIDAYAH</h2>
     <p id="currentDate" style="color: var(--accent); font-weight: 600; margin-top: 5px;"></p>
     <p class="subtitle">Sistem Manajemen Kehadiran Berbasis Web Modern</p>
 </div>
@@ -714,11 +311,12 @@ button:active {
 
         <div class="form-grid">
             <input type="text" id="namaSiswa" placeholder="Nama Lengkap Siswa...">
-            <select id="statusAbsensi">
-                <option value="Hadir">Hadir</option>
-                <option value="Izin">Izin/Sakit</option>
-                <option value="Alpa">Alpa/Tanpa Keterangan</option>
-            </select>
+<input type="text" id="statusAbsensi" list="opsiStatus" placeholder="Keterangan (Hadir/Izin/Alpa)...">
+<datalist id="opsiStatus">
+    <option value="Hadir">
+    <option value="Izin/Sakit">
+    <option value="Alpa/Tanpa Keterangan">
+</datalist>
             <button onclick="tambahAbsen()">Submit</button>
         </div>
 
@@ -791,6 +389,13 @@ function tambahAbsen() {
     dataAbsensi.unshift(siswa);
     namaInput.value = "";
     renderTabel();
+    // Di dalam loop dataAbsensi.forEach:
+const statusTeks = siswa.status.toLowerCase();
+
+// Logika hitung yang lebih fleksibel
+if (statusTeks.includes("hadir")) hadir++;
+else if (statusTeks.includes("izin") || statusTeks.includes("sakit")) izin++;
+else if (statusTeks.includes("alpa") || statusTeks.includes("tanpa")) alpa++;
 }
 
 
