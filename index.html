@@ -78,6 +78,27 @@
 
 
 <script src="script.js"></script>
+<script>
+const url = 'https://script.google.com/macros/s/AKfycbzL0JoNaWvGGwS-5rkYcn88cpPHjxe8nFa-PrN0I698dDKvCIy1GJhSQT2wgFl7m6j5/exec';
 
+function kirimAbsen() {
+    const dataSiswa = {
+        nama: document.getElementById('nama').value,
+        kelas: document.getElementById('kelas').value,
+        keterangan: document.getElementById('keterangan').value
+    };
+
+    fetch(url, {
+        method: 'POST',
+        mode: 'no-cors', // Penting agar tidak kena blokir CORS browser
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(dataSiswa)
+    })
+    .then(response => alert('Absensi berhasil terkirim!'))
+    .catch(error => console.error('Gagal:', error));
+}
+</script>
 </body>
 </html>
