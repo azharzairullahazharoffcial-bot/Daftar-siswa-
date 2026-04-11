@@ -94,3 +94,23 @@ function renderTabel() {
 
 // Jalankan fungsi tanggal header saat halaman dimuat
 tampilkanTanggalHeader();
+
+const scriptURL = 'https://script.google.com/macros/s/AKfycbw2uYF1qY1BEQuqGM2oZeKs2E3TsfHRhP5JHi1rSSCPRq-2DRDvoi3XLROdaT2qdgc/exec'
+const form = document.querySelector('#form-absensi') // Sesuaikan ID form kamu
+
+form.addEventListener('submit', e => {
+  e.preventDefault()
+  
+  // Mengambil data dari input
+  const dataPeserta = {
+    nama: document.querySelector('#inputNama').value,
+    status: document.querySelector('#inputStatus').value
+  }
+
+  fetch(scriptURL, { 
+    method: 'POST', 
+    body: JSON.stringify(dataPeserta)
+  })
+  .then(response => alert("Data berhasil dikirim!"))
+  .catch(error => console.error('Error!', error.message))
+})
