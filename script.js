@@ -95,22 +95,30 @@ function renderTabel() {
 // Jalankan fungsi tanggal header saat halaman dimuat
 tampilkanTanggalHeader();
 
-const scriptURL = 'https://script.google.com/macros/s/AKfycbwmPaN9wM5rdE8WHpaHpiD405pv2t9FMDNNtLImC5eeukHI6YXb1g5ePzrYOuNzcbMe/exec'
-const form = document.querySelector('#form-absensi') // Sesuaikan ID form kamu
+// 1. Deklarasikan URL Google Apps Script yang kamu dapatkan tadi
+const scriptURL = 'https://script.google.com/macros/s/AKfycbwmPaN9wM5rdE8WHpaHpiD405pv2t9FMDNNtLImC5eeukHI6YXb1g5ePzrYOuNzcbMe/exec';
 
+// 2. Cari elemen Form-nya
+const form = document.querySelector('form'); 
+
+// 3. Tambahkan fungsi saat tombol diklik
 form.addEventListener('submit', e => {
-  e.preventDefault()
-  
-  // Mengambil data dari input
-  const dataPeserta = {
-    nama: document.querySelector('#inputNama').value,
-    status: document.querySelector('#inputStatus').value
-  }
+  e.preventDefault(); // Supaya halaman tidak refresh saat diklik
 
+  // Mengambil data dari apa yang diketik user di kotak input
+  // Pastikan 'nama-siswa' dan 'status-absen' sesuai dengan ID/Name di HTML kamu
+  const formData = new FormData(form);
+
+  // 4. Perintah FETCH (Si Kurir)
   fetch(scriptURL, { 
     method: 'POST', 
-    body: JSON.stringify(dataPeserta)
+    body: formData 
   })
-  .then(response => alert("Data berhasil dikirim!"))
-  .catch(error => console.error('Error!', error.message))
-})
+  .then(response => {
+     alert("Data Berhasil Terkirim ke Google Sheets!");
+     // Di sini biasanya kode untuk mengosongkan form lagi
+  })
+  .catch(error => {
+     console.error('Waduh, error!', error.message);
+  });
+});
