@@ -81,8 +81,8 @@ function renderTabel() {
 
 
         if(siswa.status === "Hadir") hadir++;
-        if(siswa.status === "Izin") izin++;
-        if(siswa.status === "Alpa") alpa++;
+        if(siswa.status === "Izin/Sakit") izin++;
+        if(siswa.status === "Alpa/Tanpa Keterangan") alpa++;
     });
 
 
@@ -95,30 +95,31 @@ function renderTabel() {
 // Jalankan fungsi tanggal header saat halaman dimuat
 tampilkanTanggalHeader();
 
-// 1. Deklarasikan URL Google Apps Script yang kamu dapatkan tadi
-const scriptURL = 'https://script.google.com/macros/s/AKfycbwmPaN9wM5rdE8WHpaHpiD405pv2t9FMDNNtLImC5eeukHI6YXb1g5ePzrYOuNzcbMe/exec';
+const scriptURL = 'https://script.google.com/macros/s/AKfycbxgcDKNvjWWRSqrShKSODPRayy9DmWJMEO7D-g-N8iUr9vYNCX_vCpMlbWvnQxH535wzw/exec';
+const btnSubmit = document.getElementById('btnSubmit');
 
-// 2. Cari elemen Form-nya
-const form = document.querySelector('form'); 
+btnSubmit.onclick = (e) => {
+  e.preventDefault(); // Mencegah halaman refresh
+  
+  const data = {
+    nama: document.getElementById('namaSiswa').value,
+    status: document.getElementById('statusAbsensi').value,
+    waktu: new Date().toLocaleString('id-ID') // Format waktu Indonesia
+  };
 
-// 3. Tambahkan fungsi saat tombol diklik
-form.addEventListener('submit', e => {
-  e.preventDefault(); // Supaya halaman tidak refresh saat diklik
-
-  // Mengambil data dari apa yang diketik user di kotak input
-  // Pastikan 'nama-siswa' dan 'status-absen' sesuai dengan ID/Name di HTML kamu
-  const formData = new FormData(form);
-
-  // 4. Perintah FETCH (Si Kurir)
-  fetch(scriptURL, { 
-    method: 'POST', 
-    body: formData 
+  // Mengirim data menggunakan Fetch API
+  fetch(scriptURL, {
+    method: 'POST',
+    body: JSON.stringify(data),
   })
   .then(response => {
-     alert("Data Berhasil Terkirim ke Google Sheets!");
-     // Di sini biasanya kode untuk mengosongkan form lagi
+    alert("Data berhasil dicatat di Google Sheets Guru!");
+    // Opsional: Kosongkan form setelah kirim
+    document.getElementById('namaSiswa').value = '';
+    document.getElementById('statusAbsensi').value = '';
   })
   .catch(error => {
-     console.error('Waduh, error!', error.message);
+    console.error('Error!', error.message);
+    alert("Gagal mengirim data.");
   });
-});
+};
