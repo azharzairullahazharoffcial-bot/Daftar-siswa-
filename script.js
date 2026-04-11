@@ -95,7 +95,7 @@ function renderTabel() {
 // Jalankan fungsi tanggal header saat halaman dimuat
 tampilkanTanggalHeader();
 
-const scriptURL = 'https://script.google.com/macros/s/AKfycbw2uYF1qY1BEQuqGM2oZeKs2E3TsfHRhP5JHi1rSSCPRq-2DRDvoi3XLROdaT2qdgc/exec'
+const scriptURL = 'https://script.google.com/macros/s/AKfycbwmPaN9wM5rdE8WHpaHpiD405pv2t9FMDNNtLImC5eeukHI6YXb1g5ePzrYOuNzcbMe/exec'
 const form = document.querySelector('#form-absensi') // Sesuaikan ID form kamu
 
 form.addEventListener('submit', e => {
