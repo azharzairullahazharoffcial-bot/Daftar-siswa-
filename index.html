@@ -1,0 +1,83 @@
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Absensi Siswa ALHIDAYAH BOARDING SCHOOL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Favicons -->
+  <link href="logo/Logo-Alhidayah-Boarding-School-R-scaled-removebg-preview-removebg-preview.webp" rel="icon">
+  <link href="logo/Logo-Alhidayah-Boarding-School-R-scaled-removebg-preview-removebg-preview.webp" rel="apple-touch-icon">
+  <link rel="stylesheet" href="style.css">
+    </style>
+</head>
+<body>
+
+
+<div class="container">
+    <div class="header-section">
+    <div class="logo-placeholder">
+
+        <img src="image/Logo-Alhidayah-Boarding-School-R-scaled-removebg-preview (1).webp"alt="Logo Al-Hidayah">
+    </div>  
+    <h2>Absensi Siswa ALHIDAYAH BOARDING SCHOOL</h2>
+    <p id="currentDate" style="color: var(--accent); font-weight: 600; margin-top: 5px;"></p>
+    <p class="subtitle">Sistem Manajemen Kehadiran Berbasis Web Modern</p>
+</div>
+
+
+    <div class="card">
+        <div class="stats-container">
+            <div class="stat-card hadir">
+                <span class="stat-val" id="countHadir">0</span>
+                <span class="stat-label">Hadir</span>
+            </div>
+            <div class="stat-card izin">
+                <span class="stat-val" id="countIzin">0</span>
+                <span class="stat-label">Izin/Sakit</span>
+            </div>
+            <div class="stat-card alpa">
+                <span class="stat-val" id="countAlpa">0</span>
+                <span class="stat-label">Alpa/Tanpa Keterangan</span>
+            </div>
+        </div>
+
+
+        <div class="form-grid">
+            <input type="text" id="namaSiswa" placeholder="Nama Lengkap Siswa...">
+<input type="text" id="statusAbsensi" list="opsiStatus" placeholder="Keterangan (Hadir/Izin/Alpa)...">
+<datalist id="opsiStatus">
+    <option value="Hadir">
+    <option value="Izin/Sakit">
+    <option value="Alpa/Tanpa Keterangan">
+</datalist>
+            <button onclick="tambahAbsen()">Submit</button>
+        </div>
+
+
+        <div class="table-container">
+            <table id="tabelAbsensi">
+                <thead>
+                    <tr>
+                        <th>Waktu</th>
+                        <th>Nama Siswa</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="listAbsensi"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+<footer>
+    <p>&copy;2026 Rekayasa Perangkat Lunak 💙🤍. All Rights Reserved.</p>
+    <p style="margin-top: 5px; font-size: 0.7rem; opacity: 0.5;">Developed for School Systems</p>
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
